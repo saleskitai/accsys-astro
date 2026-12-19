@@ -1,15 +1,15 @@
 ---
-import { Image } from 'astro:assets';
-import swirl from '../assets/accsys-swirl.png';
+import LogoPiece from './LogoPiece.astro';
 import Squares from './Squares.astro';
 import { contact } from '../data/home';
 ---
-<section class="hero">
-  <svg class="swoosh" aria-hidden="true" viewBox="0 0 800 700">
-    <path d="M150 560C40 470 70 300 230 170 330 90 450 50 560 60 430 110 300 210 240 330 190 430 180 500 150 560Z" fill="#DFF3F1" />
-    <path d="M330 120C430 40 560 0 660 30 740 55 760 130 740 210 720 150 680 110 610 100 520 90 420 110 330 120Z" fill="#EEF6E0" />
-    <path d="M520 600C640 520 760 380 760 240 790 360 730 480 640 560 600 590 560 600 520 600Z" fill="#DFF3F1" />
-  </svg>
+<section class="hero" data-parallax>
+  <!-- Back layer: oversized, tinted pieces of the logo mark. They drift slowly as you scroll. -->
+  <div class="bg" aria-hidden="true">
+    <LogoPiece pieces={['greenTop']} fill="#EEF6E0" class="bg-piece bg-green" />
+    <LogoPiece pieces={['tealRight']} fill="#E3F4F1" class="bg-piece bg-teal" />
+    <LogoPiece pieces={['greyArc']} fill="#F1F3F2" class="bg-piece bg-grey" />
+  </div>
   <div class="wrap inner">
     <div class="copy stack">
       <div class="eyebrow"><Squares size={12} /><span>Chartered accountants in Maidstone</span></div>
@@ -29,7 +29,13 @@ import { contact } from '../data/home';
     <div class="visual">
       <div class="disc">
         <div class="ring" aria-hidden="true"></div>
-        <Image src={swirl} densities={[1, 2]} alt="" width={320} class="swirl" loading="eager" />
+        <!-- Each piece of the mark is its own layer, so they can separate slightly and settle as you scroll. -->
+        <div class="mark" aria-hidden="true">
+          <LogoPiece pieces={['tealLeft']} class="piece p-teal-left" />
+          <LogoPiece pieces={['greenTop', 'greenTail']} class="piece p-green" />
+          <LogoPiece pieces={['tealRight']} class="piece p-teal-right" />
+          <LogoPiece pieces={['greyS', 'greyArc']} class="piece p-grey" />
+        </div>
       </div>
       <figure class="quote">
         <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
@@ -40,9 +46,60 @@ import { contact } from '../data/home';
     </div>
   </div>
 </section>
+
+<script>
+  // Layered scroll movement for the hero. Sets --p (0 at the top, 1 when the hero has scrolled away)
+  // and each layer moves by its own amount in CSS. Off entirely when the visitor prefers reduced motion.
+  const hero = document.querySelector<HTMLElement>('[data-parallax]');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let ticking = false;
+
+  function update() {
+    ticking = false;
+    if (!hero) return;
+    const h = hero.offsetHeight || 1;
+    const p = Math.min(Math.max(window.scrollY / h, 0), 1);
+    hero.style.setProperty('--p', p.toFixed(4));
+  }
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }
+  function apply() {
+    if (!hero) return;
+    if (motion.matches) {
+      window.removeEventListener('scroll', onScroll);
+      hero.style.setProperty('--p', '0');
+    } else {
+      window.addEventListener('scroll', onScroll, { passive: true });
+      update();
+    }
+  }
+  motion.addEventListener('change', apply);
+  apply();
+</script>
+
 <style>
-  .hero { position: relative; overflow: hidden; background: #fff; }
-  .swoosh { right: -120px; top: -60px; width: 820px; height: 720px; }
+  .hero { --p: 0; position: relative; overflow: hidden; background: #fff; }
+
+  /* Back layer */
+  .bg { position: absolute; inset: 0; pointer-events: none; }
+  .bg :global(.bg-piece) { position: absolute; will-change: transform; }
+  .bg :global(.bg-green) {
+    width: 760px; right: -150px; top: 40px;
+    transform: translate3d(0, calc(var(--p) * 140px), 0) rotate(calc(var(--p) * 10deg));
+  }
+  .bg :global(.bg-teal) {
+    width: 640px; right: -60px; bottom: -150px;
+    transform: translate3d(calc(var(--p) * -60px), calc(var(--p) * 60px), 0);
+  }
+  .bg :global(.bg-grey) {
+    width: 560px; left: -80px; bottom: -170px;
+    transform: translate3d(0, calc(var(--p) * 200px), 0);
+  }
+
   .inner { position: relative; padding-top: 80px; padding-bottom: 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
   .copy { flex: 1 1 540px; min-width: 0; gap: 26px; }
   .eyebrow { display: flex; gap: 10px; align-items: center; font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #00736A; }
@@ -54,17 +111,44 @@ import { contact } from '../data/home';
   .badges li { background: #F4F4F4; border-radius: 999px; padding: 10px 16px; font-size: 14px; font-weight: 700; }
   .badges .green { background: #EEF6E0; color: #3F5A0D; }
   .badges .teal { background: var(--mint-2); color: var(--teal-dark); }
+
+  /* Middle and front layers */
   .visual { flex: 1 1 420px; min-width: 0; position: relative; display: flex; flex-direction: column; align-items: center; padding: 8px 0 24px; }
-  .disc { position: relative; width: 100%; max-width: 480px; aspect-ratio: 1; border-radius: 50%; background: #F2F9F7; display: flex; align-items: center; justify-content: center; }
-  .ring { position: absolute; inset: 36px; border-radius: 50%; border: 2px dashed #CFE9E5; }
-  .swirl { width: 66%; position: relative; }
-  .quote { position: relative; margin-top: -72px; align-self: flex-start; max-width: 330px; background: #fff; border-radius: 20px; padding: 20px 22px; box-shadow: 0 18px 44px rgba(51,51,51,.16); display: flex; flex-direction: column; gap: 10px; }
+  .disc {
+    position: relative; width: 100%; max-width: 480px; aspect-ratio: 1; border-radius: 50%;
+    background: rgba(242, 249, 247, .9); display: flex; align-items: center; justify-content: center;
+    transform: translate3d(0, calc(var(--p) * 40px), 0);
+  }
+  .ring { position: absolute; inset: 36px; border-radius: 50%; border: 2px dashed #CFE9E5; transform: rotate(calc(var(--p) * 45deg)); }
+  .mark { position: relative; width: 66%; aspect-ratio: 1806 / 1422; transform: rotate(calc(var(--p) * -8deg)); }
+  .mark :global(.piece) { position: absolute; inset: 0; width: 100%; height: 100%; will-change: transform; }
+  /* Pieces ease apart a little as the hero scrolls away: small enough that the mark always reads as the logo. */
+  .mark :global(.p-teal-left)  { transform: translate3d(calc(var(--p) * -14px), calc(var(--p) * 10px), 0); }
+  .mark :global(.p-teal-right) { transform: translate3d(calc(var(--p) * 14px), calc(var(--p) * -10px), 0); }
+  .mark :global(.p-green)      { transform: translate3d(calc(var(--p) * 4px), calc(var(--p) * -9px), 0); }
+  .mark :global(.p-grey)       { transform: translate3d(0, calc(var(--p) * 3px), 0); }
+
+  .quote {
+    position: relative; margin-top: -72px; align-self: flex-start; max-width: 330px; background: #fff; border-radius: 20px;
+    padding: 20px 22px; box-shadow: 0 18px 44px rgba(51,51,51,.16); display: flex; flex-direction: column; gap: 10px;
+    transform: translate3d(0, calc(var(--p) * -70px), 0);
+  }
   .stars { color: var(--green); font-size: 18px; letter-spacing: 2px; }
   .quote blockquote { font-size: 16px; line-height: 1.45; font-weight: 600; color: var(--ink); }
   .quote figcaption { font-size: 14px; color: var(--muted); }
-  .score { position: absolute; right: 8px; top: 40px; background: #fff; border-radius: 16px; padding: 14px 18px; box-shadow: 0 12px 32px rgba(51,51,51,.12); display: flex; gap: 10px; align-items: center; }
+  .score {
+    position: absolute; right: 8px; top: 40px; background: #fff; border-radius: 16px; padding: 14px 18px;
+    box-shadow: 0 12px 32px rgba(51,51,51,.12); display: flex; gap: 10px; align-items: center;
+    transform: translate3d(0, calc(var(--p) * -110px), 0);
+  }
   .score strong { font-size: 26px; color: var(--ink); }
   .score span { font-size: 13px; line-height: 1.3; color: var(--muted); }
+
+  @media (max-width: 900px) {
+    .bg :global(.bg-green) { width: 520px; right: -200px; top: 20px; }
+    .bg :global(.bg-teal) { width: 460px; right: -240px; }
+    .bg :global(.bg-grey) { display: none; }
+  }
   @media (max-width: 640px) {
     .inner { padding-top: 48px; padding-bottom: 56px; }
     .quote { margin-top: -40px; }

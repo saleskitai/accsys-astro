@@ -1,0 +1,23 @@
+---
+// One or more pieces of the traced Accsys mark as an inline SVG.
+import { MARK_VIEWBOX, MARK_TRANSFORM, markPieces } from '../data/logo-mark';
+
+type PieceName = keyof typeof markPieces;
+interface Props {
+  pieces?: PieceName[];
+  fill?: string; // override every piece's colour (for tints)
+  class?: string;
+  label?: string; // set to make the SVG meaningful; otherwise it is decorative
+}
+const { pieces = Object.keys(markPieces) as PieceName[], fill, class: className, label } = Astro.props;
+---
+<svg
+  viewBox={MARK_VIEWBOX}
+  class={className}
+  {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true' })}
+  focusable="false"
+>
+  <g transform={MARK_TRANSFORM}>
+    {pieces.map((name) => <path d={markPieces[name].d} fill={fill ?? markPieces[name].fill} />)}
+  </g>
+</svg>
