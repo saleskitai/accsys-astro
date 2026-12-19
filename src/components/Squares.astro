@@ -1,0 +1,12 @@
+---
+// The three-square motif from the Accsys logo.
+interface Props { size?: number }
+const { size = 10 } = Astro.props;
+---
+<span class="squares" aria-hidden="true" style={`--s:${size}px`}>
+  <span style="background:#00A094"></span><span style="background:#333333"></span><span style="background:#8BC53C"></span>
+</span>
+<style>
+  .squares { display: flex; gap: 4px; }
+  .squares span { width: var(--s); height: var(--s); }
+</style>

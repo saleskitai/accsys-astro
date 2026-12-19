@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import checklist from '../assets/prosperity-checklist.png';
+import cashFlow from '../assets/guide-cash-flow.png';
+import failure from '../assets/avoiding-business-failure.png';
+import { barriers } from '../data/home';
+---
+<section class="section guides">
+  <svg class="swoosh" aria-hidden="true" viewBox="0 0 400 400"><path d="M60 340C0 250 40 120 170 50 120 130 100 220 130 300Z" fill="#E3F1CE" /></svg>
+  <div class="wrap stack" style="gap:48px;position:relative">
+    <div class="feature">
+      <div class="cover">
+        <Image src={checklist} densities={[1, 2]} alt="Cover of The Prosperity Checklist guide" width={320} />
+      </div>
+      <div class="stack body">
+        <span class="pill">Free guide</span>
+        <h2 class="h2">The Prosperity Checklist</h2>
+        <p class="lede">The 12 problems every business needs to overcome to prosper. See which ones you recognise, and we'll show you how to tackle each one.</p>
+        <ol>
+          {barriers.map((label, i) => <li><span>{i + 1}</span>{label}</li>)}
+        </ol>
+        <a href="#" class="btn btn-primary" style="align-self:flex-start">Get the free checklist</a>
+      </div>
+    </div>
+    <div class="more">
+      <a href="#" class="card mini">
+        <Image src={cashFlow} densities={[1, 2]} alt="Cover of the Are you a pro with cash flow guide" width={110} class="thumb shadow" />
+        <span class="stack" style="gap:8px"><strong>Are you a pro with cash flow?</strong><span class="txt">A simple guide to understanding cash and your cash flow.</span><span class="go">Download →</span></span>
+      </a>
+      <a href="#" class="card mini">
+        <Image src={failure} densities={[1, 2]} alt="Avoiding Business Failure wheel" width={110} class="thumb" />
+        <span class="stack" style="gap:8px"><strong>Avoiding business failure</strong><span class="txt">The eight most common reasons small businesses fail, and how to avoid them.</span><span class="go">Read the guide →</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+<style>
+  .guides { background: var(--leaf); }
+  .swoosh { left: -80px; bottom: -90px; width: 380px; height: 380px; }
+  .feature { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+  .cover { flex: 0 1 340px; min-width: 0; display: flex; justify-content: center; }
+  .cover :global(img) { width: 100%; max-width: 320px; border-radius: 12px; box-shadow: 0 24px 48px rgba(51,51,51,.18); transform: rotate(-2deg); }
+  .body { flex: 1 1 520px; min-width: 0; gap: 20px; }
+  .pill { align-self: flex-start; background: var(--green); color: #1F2A08; font-weight: 800; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; padding: 8px 14px; border-radius: 999px; }
+  ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px 24px; font-size: 16px; font-weight: 600; color: var(--ink); }
+  ol li { display: flex; gap: 10px; }
+  ol li span { color: #4F7A12; font-weight: 800; min-width: 22px; }
+  .more { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+  .mini { background: #fff; border-radius: var(--radius); padding: 24px; display: flex; gap: 24px; align-items: center; color: var(--ink); }
+  .mini:hover { color: var(--ink); }
+  .mini :global(.thumb) { width: 110px; flex: none; border-radius: 8px; }
+  .mini :global(.shadow) { box-shadow: 0 8px 20px rgba(51,51,51,.15); }
+  .mini strong { font-size: 20px; }
+  .txt { color: var(--muted); font-size: 16px; line-height: 1.5; }
+  .go { font-weight: 700; color: #00736A; }
+  @media (max-width: 480px) { .more { grid-template-columns: 1fr; } .mini { flex-direction: column; align-items: flex-start; } }
+</style>

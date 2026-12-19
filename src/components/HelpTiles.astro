@@ -1,0 +1,29 @@
+---
+import Squares from './Squares.astro';
+import { needs } from '../data/home';
+---
+<section class="section help">
+  <div class="wrap stack" style="gap:36px">
+    <div class="stack" style="gap:12px;max-width:720px">
+      <Squares />
+      <h2 class="h2">We can help you…</h2>
+      <p class="lede">Pick where you are today. We'll show you how we help.</p>
+    </div>
+    <div class="grid">
+      {needs.map((n) => (
+        <a href="#" class="tile">
+          <span class="num" style={`background:${n.tint};color:${n.ink}`}>{n.num}</span>
+          <span class="label">{n.label}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .help { background: var(--mint); padding: 88px 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .tile { background: #fff; border: 1px solid #DCEDE8; border-radius: 18px; padding: 22px 24px; display: flex; gap: 14px; align-items: center; color: var(--ink); transition: box-shadow .2s, border-color .2s; }
+  .tile:hover { border-color: var(--teal-ink); box-shadow: 0 8px 24px rgba(0,160,148,.12); color: var(--ink); }
+  .num { width: 40px; height: 40px; flex: none; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; }
+  .label { font-size: 18px; font-weight: 700; line-height: 1.3; }
+</style>

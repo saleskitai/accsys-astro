@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "accsys-astro-test",
+  "compatibility_date": "2026-12-01",
+  // Static site: Workers serves the Astro build output directly, no Worker script needed.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  // Test build only: served on *.workers.dev, never on the live domain.
+  "workers_dev": true,
+  "preview_urls": true
+}

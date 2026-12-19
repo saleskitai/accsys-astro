@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import will from '../assets/will-goal-setter.jpg';
+import Squares from './Squares.astro';
+---
+<section class="section">
+  <div class="wrap inner">
+    <div class="photo">
+      <div class="back" aria-hidden="true"></div>
+      <Image src={will} densities={[1, 2]} alt="Will Wood presenting the Accsys Goal Setter" width={480} />
+    </div>
+    <div class="stack copy">
+      <Squares />
+      <h2 class="h2" style="font-size:clamp(30px,3.6vw,40px)">Advice from someone who's run a business, too.</h2>
+      <p class="lede">Will Wood BA FCA founded Accsys in 2007 after years in industry and practice. He grew up in his family's sign-making business, so he gives advice from an owner's point of view. He's also the author of <em>The Organised Business</em> and the creator of the Accsys Goal Setter.</p>
+      <p class="lede">We work only with owner-managed limited companies, so you'll get a team that knows exactly what growing companies need, and picks up the phone.</p>
+      <div class="links"><a href="#" class="link-underline">Meet the team</a><a href="#" class="link-underline">Read The Organised Business</a></div>
+    </div>
+  </div>
+</section>
+<style>
+  .inner { display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
+  .photo { flex: 0 1 400px; min-width: 0; position: relative; }
+  .back { position: absolute; inset: 24px -24px -24px 24px; border-radius: 32px; background: var(--mint-2); }
+  .photo :global(img) { position: relative; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 0% 40%; border-radius: 32px; }
+  .copy { flex: 1 1 520px; min-width: 0; gap: 18px; }
+  .links { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 4px; }
+</style>

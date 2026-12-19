@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+import swirl from '../assets/accsys-swirl.png';
+import Squares from './Squares.astro';
+import { contact } from '../data/home';
+---
+<section class="hero">
+  <svg class="swoosh" aria-hidden="true" viewBox="0 0 800 700">
+    <path d="M150 560C40 470 70 300 230 170 330 90 450 50 560 60 430 110 300 210 240 330 190 430 180 500 150 560Z" fill="#DFF3F1" />
+    <path d="M330 120C430 40 560 0 660 30 740 55 760 130 740 210 720 150 680 110 610 100 520 90 420 110 330 120Z" fill="#EEF6E0" />
+    <path d="M520 600C640 520 760 380 760 240 790 360 730 480 640 560 600 590 560 600 520 600Z" fill="#DFF3F1" />
+  </svg>
+  <div class="wrap inner">
+    <div class="copy stack">
+      <div class="eyebrow"><Squares size={12} /><span>Chartered accountants in Maidstone</span></div>
+      <h1>Accountants in Kent who help you plan <span>what's next.</span></h1>
+      <p class="intro">Running a business is demanding enough without worrying about your accounts, tax and finances. We look after them on a fixed fee, with unlimited support, and help you make better decisions about the future.</p>
+      <div class="ctas">
+        <a href="#contact" class="btn btn-primary">Book a free consultation</a>
+        <a href={contact.phoneHref} class="btn btn-outline">Call {contact.phone}</a>
+      </div>
+      <ul class="badges">
+        <li>ICAEW Chartered</li>
+        <li class="green">Xero Gold Partner</li>
+        <li class="teal">★ 5.0 from 50 Google reviews</li>
+        <li>Since 2007</li>
+      </ul>
+    </div>
+    <div class="visual">
+      <div class="disc">
+        <div class="ring" aria-hidden="true"></div>
+        <Image src={swirl} densities={[1, 2]} alt="" width={320} class="swirl" loading="eager" />
+      </div>
+      <figure class="quote">
+        <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+        <blockquote>“Great use of technology, approachable and friendly. Great active business advice too.”</blockquote>
+        <figcaption>Ian Painter, Google review</figcaption>
+      </figure>
+      <div class="score"><strong>5.0</strong><span>from 50<br />Google reviews</span></div>
+    </div>
+  </div>
+</section>
+<style>
+  .hero { position: relative; overflow: hidden; background: #fff; }
+  .swoosh { right: -120px; top: -60px; width: 820px; height: 720px; }
+  .inner { position: relative; padding-top: 80px; padding-bottom: 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
+  .copy { flex: 1 1 540px; min-width: 0; gap: 26px; }
+  .eyebrow { display: flex; gap: 10px; align-items: center; font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #00736A; }
+  h1 { font-size: clamp(40px, 5.5vw, 64px); line-height: 1.04; font-weight: 800; letter-spacing: -.025em; color: var(--ink); }
+  h1 span { color: var(--teal-ink); }
+  .intro { font-size: 20px; line-height: 1.6; color: var(--muted); max-width: 560px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+  .badges { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+  .badges li { background: #F4F4F4; border-radius: 999px; padding: 10px 16px; font-size: 14px; font-weight: 700; }
+  .badges .green { background: #EEF6E0; color: #3F5A0D; }
+  .badges .teal { background: var(--mint-2); color: var(--teal-dark); }
+  .visual { flex: 1 1 420px; min-width: 0; position: relative; display: flex; flex-direction: column; align-items: center; padding: 8px 0 24px; }
+  .disc { position: relative; width: 100%; max-width: 480px; aspect-ratio: 1; border-radius: 50%; background: #F2F9F7; display: flex; align-items: center; justify-content: center; }
+  .ring { position: absolute; inset: 36px; border-radius: 50%; border: 2px dashed #CFE9E5; }
+  .swirl { width: 66%; position: relative; }
+  .quote { position: relative; margin-top: -72px; align-self: flex-start; max-width: 330px; background: #fff; border-radius: 20px; padding: 20px 22px; box-shadow: 0 18px 44px rgba(51,51,51,.16); display: flex; flex-direction: column; gap: 10px; }
+  .stars { color: var(--green); font-size: 18px; letter-spacing: 2px; }
+  .quote blockquote { font-size: 16px; line-height: 1.45; font-weight: 600; color: var(--ink); }
+  .quote figcaption { font-size: 14px; color: var(--muted); }
+  .score { position: absolute; right: 8px; top: 40px; background: #fff; border-radius: 16px; padding: 14px 18px; box-shadow: 0 12px 32px rgba(51,51,51,.12); display: flex; gap: 10px; align-items: center; }
+  .score strong { font-size: 26px; color: var(--ink); }
+  .score span { font-size: 13px; line-height: 1.3; color: var(--muted); }
+  @media (max-width: 640px) {
+    .inner { padding-top: 48px; padding-bottom: 56px; }
+    .quote { margin-top: -40px; }
+  }
+</style>

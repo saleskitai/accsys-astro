@@ -1,0 +1,35 @@
+---
+import { contact } from '../data/home';
+const year = new Date().getFullYear();
+---
+<footer>
+  <div class="stripe" aria-hidden="true"><span style="background:#00A094"></span><span style="background:#333333"></span><span style="background:#8BC53C"></span></div>
+  <div class="wrap inner">
+    <div class="cols">
+      <div class="stack" style="gap:12px">
+        <strong class="brand">Accsys Accountants</strong>
+        <span>Accounts, tax, bookkeeping, payroll and business advice for ambitious owners across Kent, since 2007.</span>
+        <span class="chips"><span>ICAEW Chartered</span><span>Xero Gold Partner</span></span>
+      </div>
+      <nav class="stack" aria-label="Services"><strong>Services</strong><a href="#">Accounts &amp; tax</a><a href="#">Bookkeeping</a><a href="#">Payroll</a><a href="#">Business growth</a><a href="#">Xero services</a></nav>
+      <nav class="stack" aria-label="Company"><strong>Company</strong><a href="#">About us</a><a href="#">Client stories</a><a href="#">Changing accountants</a><a href="#">Current vacancies</a><a href="#">Xero login</a></nav>
+      <div class="stack"><strong>Get in touch</strong><a href={contact.phoneHref}>{contact.phone}</a><a href={`mailto:${contact.email}`}>{contact.email}</a><span>Maidstone ME15 6JD</span></div>
+    </div>
+    <div class="legal"><span>© {year} Accsys Accountants Ltd</span><span>Facebook · LinkedIn · Instagram · X</span></div>
+  </div>
+</footer>
+<style>
+  footer { background: var(--ink); color: #D0D0D0; font-size: 15px; }
+  .stripe { height: 6px; display: flex; }
+  .stripe span { flex: 1; }
+  .inner { padding-top: 56px; padding-bottom: 32px; display: flex; flex-direction: column; gap: 36px; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; }
+  .cols > * { gap: 10px; }
+  strong { color: #fff; }
+  .brand { font-size: 22px; }
+  a { color: #D0D0D0; }
+  a:hover { color: #fff; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chips span { border: 1px solid #666; border-radius: 8px; padding: 6px 10px; font-size: 13px; color: #fff; }
+  .legal { border-top: 1px solid #4A4A4A; padding-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 14px; }
+</style>

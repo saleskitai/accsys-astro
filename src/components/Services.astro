@@ -1,0 +1,46 @@
+---
+import Squares from './Squares.astro';
+import { services } from '../data/home';
+---
+<section class="section">
+  <div class="wrap stack" style="gap:40px">
+    <div class="head-row">
+      <div class="stack" style="gap:12px;max-width:640px">
+        <Squares />
+        <h2 class="h2">Our accountancy services</h2>
+      </div>
+      <a href="#" class="link-underline">All services</a>
+    </div>
+    <div class="grid">
+      {services.map((s) => (
+        <a href="#" class="card service" style={`background:${s.bg}`}>
+          <span class="bar" style={`background:${s.bar}`}></span>
+          <h3>{s.title}</h3>
+          <p>{s.body}</p>
+          <span class="more">Learn more →</span>
+        </a>
+      ))}
+    </div>
+    <div class="promise">
+      <ul>
+        <li><span>✓</span> Fixed fees, agreed upfront</li>
+        <li><span>✓</span> Unlimited support</li>
+        <li><span>✓</span> No unexpected bills</li>
+      </ul>
+      <a href="#">Also: Xero services · Virtual office</a>
+    </div>
+  </div>
+</section>
+<style>
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .service { border-radius: var(--radius); padding: 32px; display: flex; flex-direction: column; gap: 14px; color: var(--ink); }
+  .service:hover { color: var(--ink); }
+  .bar { width: 52px; height: 6px; border-radius: 3px; }
+  h3 { font-size: 23px; font-weight: 800; }
+  p { font-size: 16px; line-height: 1.55; color: var(--muted); }
+  .more { margin-top: auto; font-weight: 700; font-size: 15px; color: #00736A; }
+  .promise { background: var(--ink); border-radius: var(--radius); padding: 28px 36px; display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: center; justify-content: space-between; }
+  .promise ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 16px 40px; color: #fff; font-size: 18px; font-weight: 700; }
+  .promise ul span { color: var(--lime); }
+  .promise a { color: #fff; font-weight: 700; font-size: 16px; border-bottom: 2px solid var(--green); padding-bottom: 3px; }
+</style>

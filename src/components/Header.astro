@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/accsys-logo.png';
+import { contact } from '../data/home';
+const nav = ['Services', 'About us', 'Client stories', 'Insights', 'Contact'];
+---
+<header class="header">
+  <div class="wrap bar">
+    <a href="/" aria-label="Accsys Accountants, home">
+      <Image src={logo} densities={[1, 2]} alt="Accsys Accountants Ltd" height={64} class="logo" />
+    </a>
+    <nav aria-label="Main">
+      {nav.map((item) => <a href={item === 'Contact' ? '#contact' : '#'}>{item}</a>)}
+    </nav>
+    <div class="actions">
+      <a href={contact.phoneHref} class="phone">{contact.phone}</a>
+      <a href="#contact" class="btn btn-primary cta">Book a free consultation</a>
+    </div>
+  </div>
+</header>
+<style>
+  .header { background: #fff; border-bottom: 1px solid #EBEBEB; position: sticky; top: 0; z-index: 10; }
+  .bar { padding-top: 16px; padding-bottom: 16px; display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: center; justify-content: space-between; }
+  .logo { height: 64px; width: auto; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px 30px; font-size: 16px; font-weight: 600; }
+  nav a { color: var(--charcoal); }
+  nav a:hover { color: var(--teal-ink); }
+  .actions { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  .phone { font-weight: 700; color: var(--charcoal); }
+  .cta { padding: 13px 22px; font-size: 16px; }
+  @media (max-width: 900px) {
+    .header { position: static; }
+    .logo { height: 48px; }
+  }
+</style>
